@@ -118,8 +118,6 @@ body { background:#f4f7f9; font-family:'Segoe UI'; }
 </div>
 </div>
 
-<div class="section-title mt-4">2. Contact & Location</div>
-
 <textarea class="form-control mb-2" placeholder="Address"></textarea>
 
 <div class="row g-2">
@@ -135,6 +133,30 @@ body { background:#f4f7f9; font-family:'Segoe UI'; }
 <option>Select District</option>
 </select>
 </div>
+<div class="col-md-6">
+    <input type="text" 
+           name="pincode" 
+           class="form-control" 
+           placeholder="Pincode (6 Digits)" 
+           maxlength="6" 
+           oninput="this.value = this.value.replace(/[^0-9]/g, '');"
+           inputmode="numeric">
+</div>
+<label for="tehsil">Select Tehsil:</label>
+<select id="tehsil" name="tehsil">
+  <option value="amer">Bissau</option>
+  <option value="sanganer">Buhana</option>
+  <option value="sanganer">Chirawa</option>
+  <option value="phulera">Gudhagorji</option>
+ <option value="amer">Jhunjhunu</option>
+  <option value="sanganer">Khetri</option>
+  <option value="sanganer">Malsisar</option>
+  <option value="sanganer">Mandawa</option>
+  <option value="phulera">Nawalgarh</option>
+  <option value="phulera">Pilani</option>
+  <option value="phulera">Surajgarh</option>
+   <option value="phulera">Udaipurwati</option>
+</select>
 
 <div class="col-md-4">
 <input type="text" class="form-control" placeholder="Village Name">
@@ -143,11 +165,11 @@ body { background:#f4f7f9; font-family:'Segoe UI'; }
 
 <input type="tel" class="form-control mt-2 mb-3" placeholder="Mobile Number">
 
-<div class="section-title">3. Previous School</div>
+
 <input type="text" class="form-control mb-3" placeholder="Last School Name">
 
 <!-- Academic -->
-<div class="section-title">4. Academic Details</div>
+<div class="section-title">2. Academic Details</div>
 
 <h6 class="text-primary">Class 10th</h6>
 <div class="row g-2 mb-3">
@@ -161,7 +183,7 @@ body { background:#f4f7f9; font-family:'Segoe UI'; }
 <input type="text" class="form-control" placeholder="Percentage">
 </div>
 </div>
-
+<input type="text" class="form-control mb-3" placeholder=" School Name">
 <h6 class="text-success">Class 12th</h6>
 <div class="row g-2 mb-3">
 <div class="col-md-4">
@@ -178,14 +200,17 @@ body { background:#f4f7f9; font-family:'Segoe UI'; }
 <input type="text" class="form-control" placeholder="Percentage">
 </div>
 </div>
+<input type="text" class="form-control mb-3" placeholder="Last School Name">
 
-<div class="section-title">5. Declaration</div>
+
+
+<div class="section-title">3. Declaration</div>
 <input type="date" class="form-control mb-3">
 
 
 
 <button type="submit" name="register" class="btn btn-success w-100">Submit Form</button>
-<button><a href="sumbit.php" sumbit</button>
+
 
 </form>
 
