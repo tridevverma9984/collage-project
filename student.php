@@ -1,30 +1,4 @@
-<?php
-session_start();
 
-// Demo login data
-$users = [
-    "2024/RJ/101" => "1234"
-];
-
-$msg = "";
-
-// Login
-if(isset($_POST['login'])){
-    $id = $_POST['enroll'];
-    $pass = $_POST['password'];
-
-    if(isset($users[$id]) && $users[$id] == $pass){
-        $msg = "<div class='alert alert-success'>Login Successful</div>";
-    } else {
-        $msg = "<div class='alert alert-danger'>Invalid Login</div>";
-    }
-}
-
-// Registration
-if(isset($_POST['register'])){
-    $msg = "<div class='alert alert-success'>Form Submitted Successfully</div>";
-}
-?>
 
 <!DOCTYPE html>
 <html lang="en">
@@ -51,8 +25,6 @@ body { background:#f4f7f9; font-family:'Segoe UI'; }
 <div class="card-body p-4">
 
 <h3 class="text-center mb-3">Student Admission Portal</h3>
-
-<?= $msg ?>
 
 <ul class="nav nav-pills nav-justified mb-4">
 <li class="nav-item">
@@ -104,18 +76,24 @@ body { background:#f4f7f9; font-family:'Segoe UI'; }
 <div class="col-md-3">
 <input type="date" class="form-control" required>
 </div>
+<input type="file" name="photo" class="form-control" accept="image/*" required>
 <div class="col-md-3">
 <select class="form-select">
 <option>BCA</option><option>B.COM</option><option>B.SC</option><option>B.A</option>
 </select>
 </div>
 
-<div class="col-md-6">
+<div class="col-md-4">
 <input type="text" class="form-control" placeholder="Father Name">
 </div>
-<div class="col-md-6">
+<div class="col-md-4">
 <input type="text" class="form-control" placeholder="Mother Name">
 </div>
+</div>
+
+<div class="col-md-4">
+<input type="tel" class="form-control mt-0 mb-0" placeholder="Mobile Number">
+<input type="tel" class="form-control mt-0 mb-0" placeholder="Mobile Number">
 </div>
 
 <textarea class="form-control mb-2" placeholder="Address"></textarea>
@@ -127,21 +105,20 @@ body { background:#f4f7f9; font-family:'Segoe UI'; }
 <option value="Rajasthan">Rajasthan</option>
 </select>
 </div>
+<div class="row g-2">
+<div class="col-md-4">
+<select id="stateSelect" class="form-select" onchange="loadDistricts()">
+<option>Select State</option>
+<option value="Rajasthan">hr</option>
+</select>
+</div>
 
 <div class="col-md-4">
 <select id="districtSelect" class="form-select">
 <option>Select District</option>
 </select>
 </div>
-<div class="col-md-6">
-    <input type="text" 
-           name="pincode" 
-           class="form-control" 
-           placeholder="Pincode (6 Digits)" 
-           maxlength="6" 
-           oninput="this.value = this.value.replace(/[^0-9]/g, '');"
-           inputmode="numeric">
-</div>
+
 <label for="tehsil">Select Tehsil:</label>
 <select id="tehsil" name="tehsil">
   <option value="amer">Bissau</option>
@@ -158,15 +135,19 @@ body { background:#f4f7f9; font-family:'Segoe UI'; }
    <option value="phulera">Udaipurwati</option>
 </select>
 
+<div class="col-md-6">
+    <input type="text" 
+           name="pincode" 
+           class="form-control" 
+           placeholder="Pincode (6 Digits)" 
+           maxlength="6" 
+           oninput="this.value = this.value.replace(/[^0-9]/g, '');"
+           inputmode="numeric">
+</div>
 <div class="col-md-4">
 <input type="text" class="form-control" placeholder="Village Name">
 </div>
 </div>
-
-<input type="tel" class="form-control mt-2 mb-3" placeholder="Mobile Number">
-
-
-<input type="text" class="form-control mb-3" placeholder="Last School Name">
 
 <!-- Academic -->
 <div class="section-title">2. Academic Details</div>
@@ -176,18 +157,22 @@ body { background:#f4f7f9; font-family:'Segoe UI'; }
 <div class="col-md-4">
 <input type="text" class="form-control" placeholder="Board">
 </div>
-<div class="col-md-4">
-<input type="text" class="form-control" placeholder="School Name">
-</div>
+
 <div class="col-md-4">
 <input type="text" class="form-control" placeholder="Percentage">
+</div>
+<div class="col-md-4">
+<label>MarkSheet 10th Photo</label>
+<input type="file" name="photo" class="form-control" required>
 </div>
 </div>
 <input type="text" class="form-control mb-3" placeholder=" School Name">
 <h6 class="text-success">Class 12th</h6>
+
 <div class="row g-2 mb-3">
 <div class="col-md-4">
 <input type="text" class="form-control" placeholder="Board">
+
 </div>
 <div class="col-md-4">
 <select class="form-select">
@@ -195,10 +180,16 @@ body { background:#f4f7f9; font-family:'Segoe UI'; }
 <option>Commerce</option>
 <option>Arts</option>
 </select>
+
 </div>
+
 <div class="col-md-4">
 <input type="text" class="form-control" placeholder="Percentage">
 </div>
+</div>
+<div class="col-md-4">
+<label>MarkSheet 12th Photo</label>
+<input type="file" name="photo" class="form-control" required>
 </div>
 <input type="text" class="form-control mb-3" placeholder="Last School Name">
 
@@ -241,6 +232,7 @@ const districts = [
 "Salumbar (New)","Sanchore (New)","Sawai Madhopur","Shahpura (New)","Sikar",
 "Sirohi","Tonk","Udaipur"
 ];
+const districts = ["Ambala"];
 
 function loadDistricts(){
     let d = document.getElementById("districtSelect");
