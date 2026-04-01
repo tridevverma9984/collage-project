@@ -46,7 +46,9 @@ padding:30px;
 </div>
 
 <div class="text-center">
-<button class="btn btn-primary w-100">Login</button>
+
+<a href="Admin_info.php">Login</a>
+
 </div>
 
 </form>
