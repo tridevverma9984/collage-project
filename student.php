@@ -9,9 +9,27 @@
 
 <style>
 body { background:#f4f7f9; font-family:'Segoe UI'; }
-.auth-container { max-width:900px; margin:30px auto; }
+
+/* CONTAINER */
+.auth-container { max-width:1200px; margin:30px auto; }
+
+/* CARD */
 .card { border:none; border-radius:15px; }
-.section-title { border-bottom:2px solid #0d6efd; margin-bottom:15px; font-weight:bold; color:#0d6efd;}
+.card-body { padding:30px; }
+
+/* 🔥 COMPACT INPUT STYLE */
+.form-control {
+    height:36px;
+    font-size:14px;
+    padding:5px 10px;
+}
+
+/* LABEL */
+label {
+    margin-bottom:4px;
+    font-size:14px;
+    font-weight:500;
+}
 </style>
 
 </head>
@@ -19,9 +37,9 @@ body { background:#f4f7f9; font-family:'Segoe UI'; }
 
 <div class="container auth-container">
 <div class="card shadow-lg">
-<div class="card-body p-4">
+<div class="card-body">
 
-<h3 class="text-center mb-3">Student Admission Portal</h3>
+<h3 class="text-center mb-4">Student Admission Portal</h3>
 
 <!-- Tabs -->
 <ul class="nav nav-pills nav-justified mb-4">
@@ -40,19 +58,17 @@ body { background:#f4f7f9; font-family:'Segoe UI'; }
 <div class="row justify-content-center">
 <div class="col-md-5">
 
-<form method="POST">
+<form>
 
 <label>Enrollment ID</label>
-<input type="text" name="enroll" class="form-control mb-2">
+<input type="text" class="form-control mb-3">
 
 <label>Password</label>
-<input type="password" name="password" class="form-control mb-3">
+<input type="password" class="form-control mb-3">
 
 <button type="button" class="btn btn-warning w-100 mb-2">Forget Password</button>
 
-<a href="studentlogin.php" class="btn btn-dark w-100 mb-2">Login</a>
-
-<a href="index.php" class="btn btn-secondary w-100">Back To Home</a>
+<a href="#" class="btn btn-dark w-100 mb-2">Login</a>
 
 </form>
 
@@ -63,44 +79,59 @@ body { background:#f4f7f9; font-family:'Segoe UI'; }
 <!-- REGISTER -->
 <div class="tab-pane fade" id="register">
 
-<div class="card p-4 shadow form-card">
+<form>
+<div class="row g-3">
 
-<form method="post">
-
-<div class="mb-3">
-<label>Name *</label>
-<input type="text" name="name" class="form-control">
+<div class="col-md-6">
+<label>Name of Student *</label>
+<input type="text" class="form-control">
 </div>
 
-<div class="mb-3">
-<label>Email *</label>
-<input type="email" name="email" class="form-control">
+<div class="col-md-6">
+<label>Father Name *</label>
+<input type="text" class="form-control">
 </div>
 
-<div class="mb-3">
-<label>Mobile *</label>
-<input type="text" name="mobile" class="form-control">
+<div class="col-md-4">
+<label>Student Email *</label>
+<input type="email" class="form-control">
 </div>
 
-<div class="mb-3">
+<div class="col-md-4">
+<label>Parents Email *</label>
+<input type="email" class="form-control">
+</div>
+
+<div class="col-md-4">
+<label>Student Mobile *</label>
+<input type="text" class="form-control">
+</div>
+
+<div class="col-md-4">
+<label>Parents Mobile *</label>
+<input type="text" class="form-control">
+</div>
+
+<div class="col-md-4">
 <label>Course *</label>
-<select name="course" class="form-control">
-<option value="">Select Course</option>
+<select class="form-control">
+<option>Select Course</option>
 <option>BCA</option>
 <option>B.Com</option>
 <option>BA</option>
 <option>B.SC</option>
-<option>M.Sc (Chemistry)</option>
-<option>M.Sc (Physics)</option>
-<option>M.Sc (Mathematics)</option>
-<option>M.Sc (Botany)</option>
-<option>M.A (Geography)</option>
+<option>M.Sc</option>
 </select>
 </div>
 
-<div class="mb-3">
+<div class="col-md-4">
+<label>City/Village *</label>
+<input type="text" class="form-control">
+</div>
+
+<div class="col-12">
 <label>Address</label>
-<textarea name="address" class="form-control"></textarea>
+<textarea class="form-control" style="height:60px;"></textarea>
 </div>
 
 <a href="payment.php" 
@@ -108,26 +139,17 @@ body { background:#f4f7f9; font-family:'Segoe UI'; }
    Submit
 </a>
 
-
+</div>
 </form>
 
 </div>
 
 </div>
-
 </div>
 </div>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-
-<script>
-function openRegister(){
-    let registerTab = document.querySelector('[data-bs-target="#register"]');
-    let tab = new bootstrap.Tab(registerTab);
-    tab.show();
-}
-</script>
 
 </body>
 </html>
