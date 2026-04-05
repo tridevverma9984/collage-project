@@ -3,7 +3,7 @@ session_start();
 
 // Login without ID/password
 if(isset($_POST['login'])){
-    $_SESSION['student'] = "Student Name";
+    $_SESSION['student'] = "TRIDEV VERMA";
 }
 
 // Logout
@@ -31,11 +31,19 @@ font-family: 'Segoe UI', sans-serif;
 
 /* Header */
 .header{
-text-align:center;
 padding:20px;
 color:white;
 font-weight:bold;
 font-size:20px;
+}
+
+/* Top Image */
+.top-img{
+width:60px;
+height:60px;
+border-radius:10%;
+object-fit:cover;
+border:2px solid white;
 }
 
 /* Profile */
@@ -51,7 +59,6 @@ border:none;
 border-radius:15px;
 transition:0.3s;
 background:rgba(255,255,255,0.9);
-backdrop-filter:blur(10px);
 padding:15px;
 text-align:center;
 }
@@ -72,6 +79,17 @@ color:#0d6efd;
 .btn-custom{
 border-radius:25px;
 padding:8px 25px;
+}
+
+/* Bottom Image */
+.bottom-img{
+width:100px;
+height:100px;
+border-radius:10%;
+object-fit:cover;
+border:3px solid white;
+margin-top:10px;
+box-shadow:0px 5px 15px rgba(0,0,0,0.3);
 }
 </style>
 
@@ -100,14 +118,24 @@ padding:8px 25px;
 
 <!-- DASHBOARD -->
 
-<div class="header">
+<div class="header d-flex justify-content-between align-items-center">
+
+<div>
 Smt. Indramani Mandelia Shiksha Niketan
 </div>
 
+<!-- TOP RIGHT IMAGE -->
+<img src="student.jpg" class="top-img">
+
+</div>
+
 <div class="profile">
-<h4>TRIDEV VERMA</h4>
+
+<h4><?php echo $_SESSION['student']; ?></h4>
+<p>TRIDEV VERMA</p>
 <p>VIJENDRA KUMAR</p>
 <p>BCA</p>
+
 </div>
 
 <div class="container">
@@ -116,7 +144,6 @@ Smt. Indramani Mandelia Shiksha Niketan
 <?php
 $menus = [
 ["Diary","bi-journal"],
-
 ["Notification","bi-bell"],
 ["Chat/Doubt","bi-chat-dots"],
 ["Gallery","bi-images"],
@@ -130,7 +157,6 @@ $menus = [
 ["Library","bi-book"],
 ["Attendance","bi-check2-square"],
 ["Exam TimeTable","bi-clock"],
-
 ];
 
 foreach($menus as $m){
@@ -148,10 +174,15 @@ foreach($menus as $m){
 
 </div>
 
+<!-- LOGOUT + IMAGE -->
 <div class="text-center mt-3">
-<a href="?logout=true" class="btn btn-danger btn-custom">
+
+<a href="?logout=true" class="btn btn-danger btn-custom mb-3">
     <i class="bi bi-box-arrow-right"></i> Logout
 </a>
+
+<br>
+
 </div>
 
 </div>
