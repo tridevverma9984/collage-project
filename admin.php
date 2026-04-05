@@ -47,8 +47,12 @@ padding:30px;
 
 <div class="text-center">
 
-<a href="Admin_info.php">Login</a>
+<a href="admin_info.php" 
+   style="display: block; width: 100%; padding: 10px; text-align: center; background-color: #002642; color: white; text-decoration: none; border-radius: 5px;">
+   Login
+</a>
 
+<a href="index.php" class="btn btn-secondary w-100">Back To Home</a>
 </div>
 
 </form>
