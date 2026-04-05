@@ -10,48 +10,53 @@ $page = $_GET['page'] ?? "";
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 
 <style>
-body{overflow-x:hidden;}
-
-/* Sidebar */
-.sidebar{
-    height:100%;
-    width:0;
-    position:fixed;
-    top:0;
-    left:0;
-    background:#343a40;
-    overflow-x:hidden;
-    transition:0.3s;
-    padding-top:60px;
+body{
+background: linear-gradient(135deg,#1d2b64,#f8cdda);
+min-height:100vh;
+font-family: 'Segoe UI', sans-serif;
 }
 
-.sidebar a{
-    padding:10px 20px;
-    text-decoration:none;
-    font-size:18px;
-    color:#fff;
-    display:block;
+.header{
+padding:30px;
+color:white;
 }
 
-.sidebar a:hover{
-    background:#575d63;
+.logo{
+width:90px;
+margin-bottom:10px;
 }
 
-/* Button */
-.open-btn{
-    font-size:25px;
-    cursor:pointer;
-    position:absolute;
-    top:10px;
-    left:15px;
+.portal-title{
+font-weight:bold;
+letter-spacing:2px;
 }
 
-/* Content */
-.content{
-    padding:20px;
+.portal-card{
+border:none;
+border-radius:15px;
+transition:0.3s;
+background:rgba(255,255,255,0.9);
+}
+
+.portal-card:hover{
+transform:translateY(-10px);
+box-shadow:0px 10px 25px rgba(0,0,0,0.3);
+}
+
+.portal-icon{
+font-size:40px;
+margin-bottom:10px;
+}
+
+.admin{color:#0d6efd;}
+.teacher{color:#198754;}
+.student{color:#fd7e14;}
+
+.btn-custom{
+border-radius:25px;
+padding:8px 25px;
 }
 </style>
-
 </head>
 
 <body>
