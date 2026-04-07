@@ -1,141 +1,177 @@
-<?php
-session_start();
 
-/* College Name */
-define("COLLEGE_NAME","SMT. INDRAMANI MANDELIA SHIKSHA NIKETAN");
-
-/* Demo session (remove if using login system) */
-if(!isset($_SESSION['full_name'])){
-    $_SESSION['full_name'] = "Teacher Name";
-}
-?>
+<a href="studentlogin.php" 
+   style="display: block; width: 100%; padding: 10px; text-align: center; background-color: #002642; color: white; text-decoration: none; border-radius: 5px;">
+   Login
+</a>
 
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Teacher Dashboard - <?php echo COLLEGE_NAME; ?></title>
-
+<title>Teacher Portal</title>
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
 
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
 <style>
-
-body{
-background:#f5f6fa;
-background-color: #6270a6;
-}
-
-.card{
-border:none;
-box-shadow:0 4px 10px rgba(0,0,0,0.1);
-transition:0.3s;
-}
-
-.card:hover{
-transform:translateY(-5px);
-}
-
+body { background:#f4f7f9; }
+.auth-container { max-width:1000px; margin:30px auto; }
+.card { border-radius:15px; }
+.section-title { border-bottom:2px solid green; margin-bottom:15px; font-weight:bold; color:green;}
 </style>
 
 </head>
-
 <body>
 
-<!-- Navbar -->
-<nav class="navbar navbar-expand-lg navbar-dark bg-success">
-<div class="container">
+<div class="container auth-container">
 
-<a class="navbar-brand" href="#">
-<img src="http://www.mandelia.edu.in/imsn/images/college_logo.jpg" height="30" class="me-2">
-<?php echo COLLEGE_NAME; ?> - Teacher Portal
+<?php if(!isset($_SESSION['teacher'])){ ?>
+
+<div class="card shadow-lg">
+<div class="card-body p-4">
+
+<h3 class="text-center text-success mb-3">Teacher Portal</h3>
+
+
+
+<ul class="nav nav-pills nav-justified mb-4">
+<li class="nav-item">
+<button class="nav-link active" data-bs-toggle="pill" data-bs-target="#login">Login</button>
+</li>
+
+<li class="nav-item">
+<button class="nav-link" data-bs-toggle="pill" data-bs-target="#register">Register</button>
+</li>
+</ul>
+
+<div class="tab-content">
+
+<!-- LOGIN -->
+<div class="tab-pane fade show active" id="login">
+<div class="row justify-content-center">
+<div class="col-md-5">
+<form method="POST">
+<input type="text" name="teacher_id" class="form-control mb-2" placeholder="Teacher ID">
+<input type="password" name="password" class="form-control mb-3" placeholder="Password">
+
+<a href="teacherlogin.php" 
+   style="display: block; width: 100%; padding: 10px; text-align: center; background-color: #002642; color: white; text-decoration: none; border-radius: 5px;">
+   Login
 </a>
 
-<div class="navbar-nav ms-auto">
 
-<span class="nav-item nav-link text-white">
-<i class="fas fa-user"></i>
-<?php echo $_SESSION['full_name']; ?>
-</span>
-
-<a class="nav-link" href="../logout.php">
-<i class="fas fa-sign-out-alt"></i>
-Logout
-</a>
-
-</div>
-</div>
-</nav>
-
-<!-- Dashboard -->
-<div class="container mt-4">
-
-<h2>Welcome, <?php echo $_SESSION['full_name']; ?>!</h2>
-<p class="text-muted">Teacher Dashboard</p>
-
-<div class="row mt-4">
-
-<!-- Classes -->
-<div class="col-md-4 mb-3">
-<div class="card">
-<div class="card-body text-center">
-
-<i class="fas fa-users fa-3x text-success mb-3"></i>
-
-<h5>My Classes</h5>
-
-<p class="text-muted">5 Active Classes</p>
-
-<a href="#" class="btn btn-outline-success btn-sm">
-View Classes
-</a>
-
+<a href="index.php" class="btn btn-secondary w-100">Back To Home</a>
+</form>
 </div>
 </div>
 </div>
 
-<!-- Assignments -->
-<div class="col-md-4 mb-3">
-<div class="card">
-<div class="card-body text-center">
+<!-- REGISTER -->
+<div class="tab-pane fade" id="register">
 
-<i class="fas fa-tasks fa-3x text-success mb-3"></i>
+<form method="POST" enctype="multipart/form-data">
 
-<h5>Assignments</h5>
+<div class="section-title">1. Personal Details</div>
+<div class="row g-3">
+<div class="col-md-6">
+<input type="text" name="name" class="form-control" placeholder="Full Name" required>
+</div>
+<div class="col-md-6">
+<input type="email" name="email" class="form-control" placeholder="Father Name" required>
+</div>
+<div class="col-md-6">
+<input type="email" name="email" class="form-control" placeholder="Email" required>
+</div>
 
-<p class="text-muted">3 Pending Grading</p>
+<div class="col-md-6">
+<input type="text" class="form-control" placeholder="Mobile Number">
+</div>
 
-<a href="#" class="btn btn-outline-success btn-sm">
-View Assignments
-</a>
+<div class="col-md-6">
+<label>Profile Photo</label>
+<input type="file" name="photo" class="form-control">
+</div>
+</div>
+
+<div class="section-title mt-4">2. Academic Documents</div>
+<div class="row g-3">
+
+<div class="col-md-6">
+<label>Academic Transcripts</label>
+<input type="file" name="transcript" class="form-control">
+</div>
+
+<div class="col-md-6">
+<label>Diploma / Degree Certificate</label>
+<input type="file" name="degree" class="form-control">
+</div>
+
+<div class="col-md-6">
+<label>ID Proof</label>
+<input type="file" name="idproof" class="form-control">
+</div>
+
+<div class="col-md-6">
+<label>Test Scores</label>
+<input type="file" name="score" class="form-control">
+</div>
+
+<div class="col-md-6">
+<label>Recommendation Letter</label>
+<input type="file" name="recommend" class="form-control">
+</div>
+
+<div class="col-md-6">
+<label>Essay</label>
+<textarea name="essay" class="form-control"></textarea>
+</div>
+
+</div>
+
+<div class="section-title mt-4">3. Required Documents</div>
+<div class="row g-3">
+
+<div class="col-md-6"><label>Aadhaar Card</label><input type="file" name="aadhaar" class="form-control"></div>
+<div class="col-md-6"><label>Birth Certificate</label><input type="file" name="birth" class="form-control"></div>
+<div class="col-md-6"><label>10th Marksheet</label><input type="file" name="marksheet10" class="form-control"></div>
+<div class="col-md-6"><label>12th Marksheet</label><input type="file" name="marksheet12" class="form-control"></div>
+<div class="col-md-6"><label>B.Ed / D.El.Ed</label><input type="file" name="bed" class="form-control"></div>
+<div class="col-md-6"><label>CTET / TET</label><input type="file" name="tet" class="form-control"></div>
+<div class="col-md-6"><label>Caste Certificate</label><input type="file" name="caste" class="form-control"></div>
+<div class="col-md-6"><label>Domicile Certificate</label><input type="file" name="domicile" class="form-control"></div>
+<div class="col-md-6"><label>Character Certificate</label><input type="file" name="character" class="form-control"></div>
+<div class="col-md-6"><label>Experience Certificate</label><input type="file" name="experience" class="form-control"></div>
+<div class="col-md-6"><label>Resume (CV)</label><input type="file" name="resume" class="form-control"></div>
+<div class="col-md-6"><label>Signature</label><input type="file" name="signature" class="form-control"></div>
+
+</div>
+
+<button name="register" class="btn btn-primary w-100 mt-4">Register Teacher</button>
+
+</form>
+
+</div>
 
 </div>
 </div>
 </div>
 
-<!-- Timetable -->
-<div class="col-md-4 mb-3">
-<div class="card">
-<div class="card-body text-center">
+<?php } else { ?>
 
-<i class="fas fa-calendar-check fa-3x text-success mb-3"></i>
+<!-- DASHBOARD -->
+<div class="card shadow p-4 text-center">
+<h2 class="text-success">Welcome <?= $_SESSION['name']; ?> 🎉</h2>
+<p>Teacher ID: <?= $_SESSION['teacher']; ?></p>
 
-<h5>Timetable</h5>
-
-<p class="text-muted">View Schedule</p>
-
-<a href="#" class="btn btn-outline-success btn-sm">
-View Timetable
-</a>
-
-</div>
-</div>
+<div class="mt-3">
+<a href="class.php" class="btn btn-info m-1">Class</a>
+<button class="btn btn-warning m-1">Assignment</button>
+<button class="btn btn-success m-1">Fees</button>
 </div>
 
+<br>
+<a href="?logout=true" class="btn btn-danger">Logout</a>
 </div>
+
+<?php } ?>
+
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
