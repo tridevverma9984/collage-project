@@ -129,6 +129,18 @@ margin-bottom:10px;
 
 <div class="col-md-4">
 <div class="card portal-card p-4 shadow">
+<div class="portal-icon" style="color:#6f42c1;">
+<i class="bi bi-book"></i>
+</div>
+<h4>Library Portal</h4>
+<a href="library.php" class="login-btn">
+<i class="bi bi-box-arrow-in-right"></i> Login
+</a>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="card portal-card p-4 shadow">
 <div class="portal-icon student">
 <i class="bi bi-mortarboard"></i>
 </div>
