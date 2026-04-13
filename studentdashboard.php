@@ -120,12 +120,16 @@ box-shadow:0px 5px 15px rgba(0,0,0,0.3);
 
 <div class="header d-flex justify-content-between align-items-center">
 
-<div>
-Smt. Indramani Mandelia Shiksha Niketan
+<div class="header">
+    <img src="http://www.mandelia.edu.in/imsn/images/college_logo.jpg" class="logo">
+    <h1>Welcome</h1>
+    <h2 class="portal-title">Smt. Indramani Mandelia Shiksha Niketan</h2>
+    <p>College Management Portal</p>
 </div>
 
+
 <!-- TOP RIGHT IMAGE -->
-<img src="student.jpg" class="top-img">
+<<img src="http://localhost/image/pandit" height="120">
 
 </div>
 
@@ -143,9 +147,8 @@ Smt. Indramani Mandelia Shiksha Niketan
 
 <?php
 $menus = [
-["Diary","bi-journal"],
+["Attendance","bi-check2-square"],
 ["Notification","bi-bell"],
-["Chat/Doubt","bi-chat-dots"],
 ["Gallery","bi-images"],
 ["Faculty","bi-person-badge"],
 ["TimeTable","bi-calendar"],
@@ -155,8 +158,8 @@ $menus = [
 ["Transport","bi-bus-front"],
 ["Hostel","bi-building"],
 ["Library","bi-book"],
-["Attendance","bi-check2-square"],
 ["Exam TimeTable","bi-clock"],
+["Previous Paper","bi-file-earmark-richtext"],  
 ];
 
 foreach($menus as $m){
