@@ -90,7 +90,7 @@ margin-bottom:10px;
 <body>
 
 <div class="header">
-    <img src="http://www.mandelia.edu.in/imsn/images/college_logo.jpg" class="logo">
+  <img src="http://localhost/image/imsn" height="2 00">
     <h1>Welcome</h1>
     <h2 class="portal-title">Smt. Indramani Mandelia Shiksha Niketan</h2>
     <p>College Management Portal</p>
