@@ -111,11 +111,12 @@ padding:8px 25px;
 <div class="header d-flex justify-content-between align-items-center">
 
 <div>
+<img src="http://localhost/image/imsn" height="200">
 Smt. Indramani Mandelia Shiksha Niketan
 </div>
 
 <!-- TOP RIGHT IMAGE -->
-<img src="student.jpg" class="top-img">
+<<img src="http://localhost/image/ppp" height="100">
 
 </div>
 
