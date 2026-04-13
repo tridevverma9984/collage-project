@@ -51,7 +51,7 @@ body { background:#f4f7f9; }
 <input type="text" name="teacher_id" class="form-control mb-2" placeholder="Teacher ID">
 <input type="password" name="password" class="form-control mb-3" placeholder="Password">
 
-<a href="teacherlogin.php" 
+<a href="teacherdashboard.php" 
    style="display: block; width: 100%; padding: 10px; text-align: center; background-color: #002642; color: white; text-decoration: none; border-radius: 5px;">
    Login
 </a>
