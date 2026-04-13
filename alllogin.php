@@ -79,7 +79,9 @@ margin-bottom:10px;
     <h2 class="portal-title">Smt. Indramani Mandelia Shiksha Niketan</h2>
     <p>College Management Portal</p>
 </div>
-<p>Smt. Indramani Mandelia Shiksha Niket, (College of Science, Home Science & Arts) is a pioneering endeavor in propagating knowledge for the benefit of girls who are desirous of acquiring higher education based on modern technology, science and creative art 
+<p>Smt. Indramani Mandelia Shiksha Niket, (College of Science, Home Science & Arts) is a pioneering
+    endeavor in propagating knowledge for the benefit of girls who are desirous of acquiring higher
+     education based on modern technology, science and creative art 
 <a href="student.php">LOGIN</a> </p><br>
 
 <p>Smt. Indramani Mandelia Shiksha Niket, (College of Science, Home Science & Arts) is a pioneering endeavor in propagating knowledge for the benefit of girls who are desirous of acquiring higher education based on modern technology, science and creative art 
