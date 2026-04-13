@@ -68,7 +68,7 @@ label {
 
 <button type="button" class="btn btn-warning w-100 mb-2">Forget Password</button>
 
-<a href="#" class="btn btn-dark w-100 mb-2">Login</a>
+<a href="studentdashboard.php" class="btn btn-dark w-100 mb-2">Login</a>
 
 </form>
 
@@ -84,7 +84,7 @@ label {
 
 <div class="col-md-6">
 <label>Name of Student *</label>
-<input type="text" class="form-control">
+<input type="text" class="form-control" name="sname">
 </div>
 
 <div class="col-md-6">
